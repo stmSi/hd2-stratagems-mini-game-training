@@ -1,6 +1,11 @@
 Credits / Sources
 =================
 
+Splash artwork
+--------------
+Helldivers 2 — Wings of Annihilation (8.0), Arrowhead Game Studios / PlayStation
+https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/
+
 Earlier SVG icons
 ---------------
 - https://github.com/nvigneux/Helldivers-2-Stratagems-icons-svg
