@@ -203,6 +203,7 @@ const ANTI_MATERIEL_RIFLE_STRATAGEM_ICON = preload("uid://3lygcnofir1j")
 const ANTI_PERSONNEL_MINEFIELD_STRATAGEM_ICON = preload("uid://df5tmvekjyarr")
 const ANTI_TANK_EMPLACEMENT_STRATAGEM_ICON = preload("uid://difqu18cy5yd")
 const ANTI_TANK_MINES_STRATAGEM_ICON = preload("uid://duuytr52mar62")
+const APEX_STRATAGEM_ICON = preload("res://Assets/icons/AMW-20 Apex Stratagem Icon.svg")
 const ARC_THROWER_STRATAGEM_ICON = preload("uid://cf5w5ojpdrk31")
 const AUTOCANNON_SENTRY_STRATAGEM_ICON = preload("uid://dg1pmwfpwxg8d")
 const AUTOCANNON_STRATAGEM_ICON = preload("uid://qvkhstjh5env")
@@ -226,6 +227,7 @@ const EAGLE_110_MM_ROCKET_PODS_STRATAGEM_ICON = preload("uid://vvv5i8xgvjkg")
 const EAGLE_500_KG_BOMB_STRATAGEM_ICON = preload("uid://rkg8rusipbf3")
 const EAGLE_AIRSTRIKE_STRATAGEM_ICON = preload("uid://p6o4ur1w6kt2")
 const EAGLE_CLUSTER_BOMB_STRATAGEM_ICON = preload("uid://r257rli2nfua")
+const EAGLE_GAS_AIRSTRIKE_STRATAGEM_ICON = preload("res://Assets/icons/Eagle Gas Airstrike Stratagem Icon.svg")
 const EAGLE_NAPALM_AIRSTRIKE_STRATAGEM_ICON = preload("uid://cgitlfcxgmgnc")
 const EAGLE_REARM_STRATAGEM_ICON = preload("uid://t3skgn7gdepm")
 const EAGLE_SMOKE_STRIKE_STRATAGEM_ICON = preload("uid://eegltx2c3prf")
@@ -259,8 +261,11 @@ const LEVELLER_STRATAGEM_ICON = preload("uid://dgjavbilvj33b")
 const LUMBERER_EXOSUIT_STRATAGEM_ICON = preload("res://Assets/icons/Lumberer Exosuit Stratagem Icon.svg")
 const MACHINE_GUN_SENTRY_STRATAGEM_ICON = preload("uid://cogq7o821obn6")
 const MACHINE_GUN_STRATAGEM_ICON = preload("uid://dev15ju2djofe")
+const MAELSTROM_STRATAGEM_ICON = preload("res://Assets/icons/TD-110 Maelstrom Stratagem Icon.svg")
 const MAXIGUN_STRATAGEM_ICON = preload("uid://dc0o8mn24bjie")
+const MELTAGUN_STRATAGEM_ICON = preload("res://Assets/icons/40-K Meltagun Stratagem Icon.svg")
 const MORTAR_SENTRY_STRATAGEM_ICON = preload("uid://ddl3q6k0okoa7")
+const NOVA_STRATAGEM_ICON = preload("res://Assets/icons/LAS-44 Nova Stratagem Icon.svg")
 const ONE_TRUE_FLAG_STRATAGEM_ICON = preload("uid://cwtd4ejr1nnsr")
 const ORBITAL_120_MM_HE_BARRAGE_STRATAGEM_ICON = preload("uid://c4jhp5kk5xcct")
 const ORBITAL_380_MM_HE_BARRAGE_STRATAGEM_ICON = preload("uid://b27b3v3io4xiy")
@@ -289,6 +294,7 @@ const SEAF_ARTILLERY_STRATAGEM_ICON = preload("uid://be3cpqe7hytnl")
 const SEISMIC_PROBE_STRATAGEM_ICON = preload("uid://bnpk6enp8sxgx")
 const SHIELD_GENERATOR_PACK_STRATAGEM_ICON = preload("uid://cw8nt6dyc26no")
 const SHIELD_GENERATOR_RELAY_STRATAGEM_ICON = preload("uid://c6iyruvlcm6n6")
+const SHIELD_PIERCER_STRATAGEM_ICON = preload("res://Assets/icons/DI-2 Shield Piercer Stratagem Icon.svg")
 const SOLO_SILO_STRATAGEM_ICON = preload("uid://cdwpk8bya7se3")
 const SOS_BEACON_STRATAGEM_ICON = preload("uid://c8ebl7lm5d015")
 const SPEAR_STRATAGEM_ICON = preload("uid://cjndmkhoi7r3d")
@@ -300,6 +306,7 @@ const STRATAGEM_ARROW_DOWN = preload("uid://b4sgli4cp266i")
 const STRATAGEM_ARROW_LEFT = preload("uid://cdcdfdbvxyd")
 const STRATAGEM_ARROW_RIGHT = preload("uid://4qd5kbllk47s")
 const STRATAGEM_ARROW_UP = preload("uid://b6kj2fqvf63gp")
+const STONE_BURNER_STRATAGEM_ICON = preload("res://Assets/icons/BOM-30 Stone Burner Stratagem Icon.svg")
 const SUPER_EARTH_FLAG_STRATAGEM_ICON = preload("uid://qkfea0c10y6y")
 const SUPPLY_PACK_STRATAGEM_ICON = preload("uid://dug4flgdpoyee")
 const SUPPLY_FRV_STRATAGEM_ICON = preload("res://Assets/icons/Supply FRV Stratagem Icon.svg")
@@ -327,6 +334,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.RIGHT],
 	},
 	"ANTI_TANK_EMPLACEMENT": {
+		"warbond": "Urban Legends",
 		"name": "Anti-Tank Emplacement",
 		"icon": ANTI_TANK_EMPLACEMENT_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.RIGHT, ARROW.RIGHT, ARROW.RIGHT],
@@ -335,6 +343,12 @@ const STRATAGEMS = {
 		"name": "Anti-Tank Mines",
 		"icon": ANTI_TANK_MINES_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.UP],
+	},
+	"APEX": {
+		"warbond": "Scope of Authority",
+		"name": "AMW-20 Apex",
+		"icon": APEX_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.LEFT],
 	},
 	"ARC_THROWER": {
 		"name": "Arc Thrower",
@@ -362,26 +376,31 @@ const STRATAGEMS = {
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.DOWN, ARROW.UP],
 	},
 	"BELT_FED_GRENADE_LAUNCHER": {
+		"warbond": "Siege Breakers",
 		"name": "Belt-Fed Grenade Launcher",
 		"icon": BELT_FED_GRENADE_LAUNCHER_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.LEFT, ARROW.UP, ARROW.UP],
 	},
 	"BREACHING_HAMMER": {
+		"warbond": "Siege Breakers",
 		"name": "Breaching Hammer",
 		"icon": BREACHING_HAMMER_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.LEFT, ARROW.UP],
 	},
 	"BREAKTHROUGH_EXOSUIT": {
+		"warbond": "Exo Experts",
 		"name": "Breakthrough Exosuit",
 		"icon": BREAKTHROUGH_EXOSUIT_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.UP],
 	},
 	"BULLET_STORM": {
+		"warbond": "Exo Experts",
 		"name": "Bullet Storm",
 		"icon": BULLET_STORM_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.LEFT],
 	},
 	"C_4_PACK": {
+		"warbond": "Redacted Regiment",
 		"name": "C-4 Pack",
 		"icon": C_4_PACK_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.UP, ARROW.RIGHT, ARROW.UP],
@@ -402,9 +421,10 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.RIGHT],
 	},
 	"CREMATOR": {
+		"warbond": "Entrenched Division",
 		"name": "Cremator",
 		"icon": CREMATOR_STRATAGEM_ICON,
-		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.UP, ARROW.LEFT],
+		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.UP, ARROW.UP],
 	},
 	"DARK_FLUID_VESSEL": {
 		"name": "Dark Fluid Vessel",
@@ -412,21 +432,25 @@ const STRATAGEMS = {
 		"sequence": [ARROW.UP, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.UP, ARROW.UP],
 	},
 	"DE_ESCALATOR": {
+		"warbond": "Force of Law",
 		"name": "De-Escalator",
 		"icon": DE_ESCALATOR_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.LEFT, ARROW.RIGHT],
 	},
 	"DEFOLIATION_TOOL": {
+		"warbond": "Python Commandos",
 		"name": "Defoliation Tool",
 		"icon": DEFOLIATION_TOOL_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.RIGHT, ARROW.DOWN],
 	},
 	"DIRECTIONAL_SHIELD": {
+		"warbond": "Urban Legends",
 		"name": "Directional Shield",
 		"icon": DIRECTIONAL_SHIELD_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.RIGHT, ARROW.UP, ARROW.UP],
 	},
 	"DOG_BREATH": {
+		"warbond": "Chemical Agents",
 		"name": "Dog Breath",
 		"icon": DOG_BREATH_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.UP, ARROW.RIGHT, ARROW.UP],
@@ -450,6 +474,11 @@ const STRATAGEMS = {
 		"name": "Eagle Cluster Bomb",
 		"icon": EAGLE_CLUSTER_BOMB_STRATAGEM_ICON,
 		"sequence": [ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN, ARROW.RIGHT],
+	},
+	"EAGLE_GAS_AIRSTRIKE": {
+		"name": "Eagle Gas Airstrike",
+		"icon": EAGLE_GAS_AIRSTRIKE_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.RIGHT, ARROW.LEFT, ARROW.RIGHT],
 	},
 	"EAGLE_NAPALM_AIRSTRIKE": {
 		"name": "Eagle Napalm Airstrike",
@@ -482,6 +511,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.RIGHT],
 	},
 	"EPOCH": {
+		"warbond": "Control Group",
 		"name": "Epoch",
 		"icon": EPOCH_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.LEFT, ARROW.RIGHT],
@@ -492,16 +522,19 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.RIGHT],
 	},
 	"EXPENDABLE_NAPALM": {
+		"warbond": "Dust Devils",
 		"name": "Expendable Napalm",
 		"icon": EXPENDABLE_NAPALM_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.LEFT],
 	},
 	"FAST_RECON_VEHICLE": {
-		"name": "Fast Recon Vehicle",
+		"warbond": "Helldrivers",
+		"name": "M-102 Gunner FRV",
 		"icon": FAST_RECON_VEHICLE_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.UP],
 	},
 	"FLAME_SENTRY": {
+		"warbond": "Urban Legends",
 		"name": "Flame Sentry",
 		"icon": FLAME_SENTRY_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.UP, ARROW.UP],
@@ -517,9 +550,10 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.RIGHT],
 	},
 	"GAS_MORTAR_SENTRY": {
+		"warbond": "Entrenched Division",
 		"name": "Gas Mortar Sentry",
 		"icon": GAS_MORTAR_SENTRY_STRATAGEM_ICON,
-		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.RIGHT, ARROW.DOWN],
+		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT],
 	},
 	"GATLING_SENTRY": {
 		"name": "Gatling Sentry",
@@ -557,11 +591,13 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.RIGHT, ARROW.RIGHT, ARROW.LEFT],
 	},
 	"HOT_DOG": {
-		"name": "Guard Dog Hot",
+		"warbond": "Python Commandos",
+		"name": "Guard Dog Hot Dog",
 		"icon": HOT_DOG_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.UP, ARROW.LEFT, ARROW.LEFT],
 	},
 	"HOVER_PACK": {
+		"warbond": "Borderline Justice",
 		"name": "Hover Pack",
 		"icon": HOVER_PACK_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT],
@@ -572,7 +608,8 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN],
 	},
 	"INCINERATOR_FRV": {
-		"name": "Incinerator FRV",
+		"warbond": "Helldrivers",
+		"name": "M-104 Incinerator FRV",
 		"icon": INCINERATOR_FRV_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.UP],
 	},
@@ -582,6 +619,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.DOWN, ARROW.UP],
 	},
 	"K_9": {
+		"warbond": "Force of Law",
 		"name": "Guard Dog K-9",
 		"icon": K_9_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.UP, ARROW.RIGHT, ARROW.LEFT],
@@ -592,16 +630,19 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.LEFT],
 	},
 	"LASER_SENTRY": {
+		"warbond": "Control Group",
 		"name": "Laser Sentry",
 		"icon": LASER_SENTRY_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.UP, ARROW.RIGHT],
 	},
 	"LEVELLER": {
+		"warbond": "Siege Breakers",
 		"name": "Leveller",
 		"icon": LEVELLER_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.DOWN],
 	},
 	"LUMBERER_EXOSUIT": {
+		"warbond": "Exo Experts",
 		"name": "Lumberer Exosuit",
 		"icon": LUMBERER_EXOSUIT_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.RIGHT, ARROW.LEFT, ARROW.UP],
@@ -616,17 +657,36 @@ const STRATAGEMS = {
 		"icon": MACHINE_GUN_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.RIGHT],
 	},
+	"MAELSTROM": {
+		"name": "TD-110 Maelstrom",
+		"icon": MAELSTROM_STRATAGEM_ICON,
+		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.RIGHT],
+	},
 	"MAXIGUN": {
+		"warbond": "Python Commandos",
 		"name": "Maxigun",
 		"icon": MAXIGUN_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
+	"MELTAGUN": {
+		"warbond": "Castellan's Creed",
+		"name": "40-K Meltagun",
+		"icon": MELTAGUN_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN],
 	},
 	"MORTAR_SENTRY": {
 		"name": "Mortar Sentry",
 		"icon": MORTAR_SENTRY_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.RIGHT, ARROW.DOWN],
 	},
+	"NOVA": {
+		"warbond": "Scope of Authority",
+		"name": "LAS-44 Nova",
+		"icon": NOVA_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN],
+	},
 	"ONE_TRUE_FLAG": {
+		"warbond": "Masters of Ceremony",
 		"name": "One True Flag",
 		"icon": ONE_TRUE_FLAG_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.RIGHT, ARROW.UP],
@@ -664,7 +724,7 @@ const STRATAGEMS = {
 	"ORBITAL_ILLUMINATION_FLARE": {
 		"name": "Orbital Illumination Flare",
 		"icon": ORBITAL_ILLUMINATION_FLARE_STRATAGEM_ICON,
-		"sequence": [ARROW.RIGHT, ARROW.RIGHT, ARROW.RIGHT, ARROW.LEFT, ARROW.LEFT, ARROW.LEFT],
+		"sequence": [ARROW.RIGHT, ARROW.RIGHT, ARROW.LEFT, ARROW.LEFT],
 	},
 	"ORBITAL_LASER": {
 		"name": "Orbital Laser",
@@ -702,6 +762,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.LEFT, ARROW.DOWN, ARROW.DOWN],
 	},
 	"PORTABLE_HELLBOMB": {
+		"warbond": "Servants of Freedom",
 		"name": "Portable Hellbomb",
 		"icon": PORTABLE_HELLBOMB_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.UP, ARROW.UP],
@@ -766,7 +827,14 @@ const STRATAGEMS = {
 		"icon": SHIELD_GENERATOR_RELAY_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.LEFT, ARROW.RIGHT],
 	},
+	"SHIELD_PIERCER": {
+		"warbond": "Desert Legionnaires",
+		"name": "DI-2 Shield Piercer",
+		"icon": SHIELD_PIERCER_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.UP],
+	},
 	"SOLO_SILO": {
+		"warbond": "Dust Devils",
 		"name": "Solo Silo",
 		"icon": SOLO_SILO_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN],
@@ -782,6 +850,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.DOWN, ARROW.DOWN],
 	},
 	"SPEARGUN": {
+		"warbond": "Dust Devils",
 		"name": "Speargun",
 		"icon": SPEARGUN_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.RIGHT],
@@ -797,9 +866,16 @@ const STRATAGEMS = {
 		"sequence": [ARROW.LEFT, ARROW.RIGHT, ARROW.UP, ARROW.UP, ARROW.UP],
 	},
 	"STERILIZER": {
+		"warbond": "Chemical Agents",
 		"name": "Sterilizer",
 		"icon": STERILIZER_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.LEFT],
+	},
+	"STONE_BURNER": {
+		"warbond": "Desert Legionnaires",
+		"name": "BOM-30 Stone Burner",
+		"icon": STONE_BURNER_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.DOWN, ARROW.DOWN],
 	},
 	"SUPER_EARTH_FLAG": {
 		"name": "Super Earth Flag",
@@ -812,7 +888,8 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.DOWN],
 	},
 	"SUPPLY_FRV": {
-		"name": "Supply FRV",
+		"warbond": "Helldrivers",
+		"name": "M-103 Supply FRV",
 		"icon": SUPPLY_FRV_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.RIGHT],
 	},
@@ -827,6 +904,7 @@ const STRATAGEMS = {
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.DOWN, ARROW.RIGHT],
 	},
 	"WARP_PACK": {
+		"warbond": "Control Group",
 		"name": "Warp Pack",
 		"icon": WARP_PACK_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT, ARROW.RIGHT],

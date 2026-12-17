@@ -25,7 +25,20 @@ mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_y6j1v")
 script = ExtResource("1_6ptar")
 
-[node name="StrategemBox" parent="." unique_id=1231085371 instance=ExtResource("2_pjlwm")]
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="WarbondName" type="Label" parent="Content"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_colors/font_color = Color(1, 0.886, 0.48, 1)
+theme_override_font_sizes/font_size = 30
+
+[node name="StrategemBox" parent="Content" unique_id=1231085371 instance=ExtResource("2_pjlwm")]
 unique_name_in_owner = true
 layout_mode = 2
 mouse_filter = 2

@@ -1,12 +1,15 @@
 Credits / Sources
 =================
 
-SVG icon source
+Earlier SVG icons
 ---------------
 - https://github.com/nvigneux/Helldivers-2-Stratagems-icons-svg
 
-Stratagem data source
+Original trainer icons for Meltagun, Apex, Nova, Stone Burner, Shield Piercer, Maelstrom and Eagle Gas Airstrike.
+
+Stratagem data sources
 ---------------------
+- https://helldivers.wiki.gg/wiki/Stratagems
 - https://github.com/k33bs/Helldivers-2-Stratagem-JSON-Generator
 
 Sound effects source
@@ -16,3 +19,6 @@ Sound effects source
   - Assets/audio/tick_002.ogg
   - Assets/audio/error_006.ogg
   - Assets/audio/confirmation_003.ogg
+
+Barlow and Barlow Condensed by Jeremy Tribby and the Barlow Project Authors.
+SIL Open Font License 1.1. See Assets/fonts/OFL.txt.

@@ -1,5 +1,7 @@
 extends PanelContainer
 
+const UI = preload("res://Src/trainer_ui.gd")
+
 signal remove_requested(strat_id: String)
 
 const GLOBAL_DATA = preload("res://Src/Global.gd")
@@ -7,7 +9,7 @@ const ARROW_CODE_ICON = preload("uid://bs2ww5vda85fw")
 
 @onready var strat_icon: TextureRect = %StratIcon
 @onready var strat_name: Label = %StratName
-@onready var strat_codes: HBoxContainer = %StratCodes
+@onready var strat_codes: HFlowContainer = %StratCodes
 @onready var remove_btn: Button = %RemoveBtn
 
 @export var strat_id := ""
@@ -15,6 +17,15 @@ var show_sequence := GLOBAL_DATA.DEFAULT_SHOW_STRATAGEM_ARROWS
 
 
 func _ready() -> void:
+	remove_btn.text = "×"
+	remove_btn.tooltip_text = "Remove from queue"
+	remove_btn.custom_minimum_size = Vector2(40, 40)
+	remove_btn.add_theme_font_size_override("font_size", 24)
+	remove_btn.add_theme_color_override("font_color", UI.SOFT)
+	remove_btn.add_theme_color_override("font_hover_color", UI.CORAL)
+	remove_btn.flat = true
+	strat_name.add_theme_font_size_override("font_size", 18)
+	strat_codes.modulate = UI.SOFT
 	remove_btn.pressed.connect(_on_remove_pressed)
 	_clear_codes()
 	if not strat_id.is_empty() and GLOBAL_DATA.has_stratagem(strat_id):

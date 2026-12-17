@@ -1,10 +1,17 @@
 extends Control
 
+const UI = preload("res://Src/trainer_ui.gd")
+const STATS = preload("res://Src/stats_view.gd")
+@onready var sequence_progress: ProgressBar = %SequenceProgress
+var streak := 0
+var best_streak := 0
+var progress_tween: Tween
+
 const GLOBAL_DATA = preload("res://Src/Global.gd")
 const SETTINGS_POPUP_SCENE = preload("res://Src/settings_popup.tscn")
 const CORRECT_SFX_BASE_DB := -8.0
 const FAIL_SFX_BASE_DB := -4.5
-const SUCCESS_SFX_BASE_DB := -3.0
+const SUCCESS_SFX_BASE_DB := -6.0
 const TOUCH_BUTTON_BASE_SIZE := 72.0
 
 @onready var back_btn: Button = %BackBtn
@@ -71,6 +78,21 @@ var touch_hold_active := false
 
 
 func _ready() -> void:
+	%StatsBtn.pressed.connect(_open_stats)
+	theme = UI.make_theme()
+	UI.heading(title_label, 42)
+	UI.heading(mode_label, 21, UI.GOLD)
+	UI.heading(status_label, 24, UI.SOFT)
+	UI.heading(%StatsTitleLabel, 22, UI.GOLD)
+	UI.heading(%NextUpLabel, 21, UI.SOFT)
+	hint_label.add_theme_color_override("font_color", UI.SOFT)
+	stats_label.add_theme_color_override("font_color", UI.SOFT)
+	next_strategem_icon.custom_minimum_size = Vector2(40, 40)
+	next_strategem_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	for panel in [next_up_panel, stats_panel, touch_controls]:
+		panel.add_theme_stylebox_override("panel", UI.panel(Color("0c1929eb"), Color("344f69")))
+	sequence_progress.add_theme_stylebox_override("background", UI.panel(Color("213951"), Color("213951"), 0, 2))
+	sequence_progress.add_theme_stylebox_override("fill", UI.panel(Color.WHITE, Color.WHITE, 0, 2))
 	rng.randomize()
 	hold_state_base_scale = hold_state_label.scale
 	stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -88,13 +110,13 @@ func _ready() -> void:
 	_apply_show_arrows_setting()
 	_update_controls_hint()
 	_refresh_hold_feedback(true)
-	_refresh_stats_display()
 	if trainable_strat_ids.is_empty():
 		strategem_box.visible = false
 		next_up_panel.visible = false
 		touch_controls.visible = false
 		hold_state_label.visible = false
 		stats_panel.visible = false
+		sequence_progress.hide()
 		status_label.text = "No trainable stratagems selected."
 		hint_label.text = "Return to the main screen and add at least one stratagem."
 		return
@@ -110,7 +132,7 @@ func _process(_delta: float) -> void:
 
 
 func _input(event: InputEvent) -> void:
-	if settings_popup and settings_popup.visible:
+	if not page_margin.visible or (settings_popup and settings_popup.visible):
 		return
 
 	var joypad_device := -1
@@ -168,7 +190,7 @@ func _setup_touch_controls() -> void:
 
 
 func _on_touch_direction_pressed(input_arrow: int) -> void:
-	if settings_popup and settings_popup.visible:
+	if not page_margin.visible or (settings_popup and settings_popup.visible):
 		return
 	if input_locked or current_sequence.is_empty():
 		return
@@ -285,18 +307,19 @@ func _configure_audio_players() -> void:
 
 func _update_mode_label() -> void:
 	if randomize_mode:
-		mode_label.text = "Mode: Randomized"
+		mode_label.text = "RANDOMIZED"
 	else:
-		mode_label.text = "Mode: Queue Order"
+		mode_label.text = "QUEUE ORDER"
 
 
 func _handle_input_arrow(input_arrow: int) -> void:
 	var expected_arrow = current_sequence[sequence_index]
 	if input_arrow == expected_arrow:
 		_play_correct_sfx()
-		strategem_box.pulse_arrow(sequence_index)
 		sequence_index += 1
 		strategem_box.set_input_progress(sequence_index)
+		strategem_box.pulse_arrow(sequence_index - 1, UI.MINT)
+		_set_progress(sequence_index, UI.MINT)
 
 		if sequence_index >= current_sequence.size():
 			_complete_current_sequence()
@@ -308,9 +331,14 @@ func _handle_input_arrow(input_arrow: int) -> void:
 
 func _complete_current_sequence() -> void:
 	input_locked = true
+	streak += 1
+	best_streak = maxi(best_streak, streak)
+	var elapsed := _get_current_attempt_elapsed_seconds()
 	_record_attempt(true)
 	_play_success_sfx()
-	status_label.text = "Sequence complete. Loading next stratagem..."
+	status_label.text = "CLEAR   /   %.2f s     +     %d IN A ROW" % [elapsed, streak]
+	status_label.add_theme_color_override("font_color", UI.MINT)
+	UI.pop(status_label)
 	strategem_box.pulse_success()
 	await get_tree().create_timer(0.45).timeout
 	input_locked = false
@@ -319,9 +347,12 @@ func _complete_current_sequence() -> void:
 
 func _fail_current_sequence() -> void:
 	input_locked = true
+	streak = 0
 	_record_attempt(false)
 	_play_fail_sfx()
-	status_label.text = "Incorrect input. Sequence reset."
+	status_label.text = "MISSED   /   TRY AGAIN"
+	status_label.add_theme_color_override("font_color", UI.CORAL)
+	_set_progress(sequence_index + 1, UI.CORAL)
 	strategem_box.set_input_progress(sequence_index, sequence_index)
 	strategem_box.pulse_arrow(sequence_index, Color(1.0, 0.45, 0.45, 1.0))
 	strategem_box.flash_failure()
@@ -329,6 +360,7 @@ func _fail_current_sequence() -> void:
 	sequence_index = 0
 	attempt_started_at_msec = Time.get_ticks_msec()
 	strategem_box.set_input_progress(sequence_index)
+	_update_progress_status()
 	_refresh_stats_display()
 	input_locked = false
 
@@ -350,6 +382,7 @@ func _advance_to_next_stratagem() -> void:
 func _apply_current_stratagem() -> void:
 	if current_strat_id.is_empty():
 		next_up_panel.visible = false
+		sequence_progress.hide()
 		status_label.text = "No trainable stratagems selected."
 		return
 
@@ -391,6 +424,22 @@ func _on_github_link_pressed() -> void:
 		push_warning("Failed to open GitHub link: %s" % err)
 
 
+func _open_stats() -> void:
+	if input_locked:
+		return
+	var paused_at := Time.get_ticks_msec()
+	var stats := STATS.new()
+	stats.queue_only = true
+	stats.records = STATS.results(practice_stats, trainable_strat_ids)
+	touch_hold_active = false
+	page_margin.hide()
+	add_child(stats)
+	stats.closed.connect(func():
+		attempt_started_at_msec += Time.get_ticks_msec() - paused_at
+		page_margin.show()
+	)
+
+
 func _on_settings_pressed() -> void:
 	if not settings_popup:
 		return
@@ -404,12 +453,29 @@ func _on_settings_popup_config_changed(config: Dictionary) -> void:
 	_save_user_config()
 
 
+func _set_progress(steps: int, tint: Color) -> void:
+	if progress_tween:
+		progress_tween.kill()
+	sequence_progress.max_value = current_sequence.size()
+	sequence_progress.modulate = tint
+	if steps == 0:
+		sequence_progress.value = 0
+		return
+	progress_tween = create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	progress_tween.tween_property(sequence_progress, "value", float(steps), 0.085)
+
+
 func _update_progress_status() -> void:
-	status_label.text = "Progress: %d / %d" % [sequence_index, current_sequence.size()]
+	if sequence_index == 0:
+		_set_progress(0, Color.WHITE)
+	status_label.add_theme_color_override("font_color", UI.SOFT)
+	status_label.text = "%02d / %02d     •     STREAK  %d     •     BEST  %d" % [
+		sequence_index, current_sequence.size(), streak, best_streak
+	]
 
 
 func _play_correct_sfx() -> void:
-	correct_sfx.pitch_scale = rng.randf_range(0.98, 1.06)
+	correct_sfx.pitch_scale = 0.91 * pow(2.0, mini(sequence_index, 8) / 12.0)
 	correct_sfx.play()
 
 
@@ -441,7 +507,7 @@ func _update_controls_hint() -> void:
 	]
 	if require_holding:
 		hint_text += "  |  Hold %s to input" % GLOBAL_DATA.get_hold_binding_summary(hold_binding, controller_hold_binding)
-	hint_text += "  |  Press Esc to go back"
+	hint_text += "  |  Esc to go back"
 	hint_label.text = hint_text
 
 
@@ -555,86 +621,21 @@ func _get_current_attempt_elapsed_seconds() -> float:
 
 
 func _refresh_stats_display() -> void:
-	if not is_node_ready():
+	if not is_node_ready() or not stats_panel.visible:
 		return
-
-	var stat_ids := _get_recorded_stat_ids()
-	if stat_ids.is_empty():
-		stats_label.text = "No runs recorded yet. Start training to build performance data."
-		return
-
-	var total_successful := 0
-	var total_unsuccessful := 0
-	var total_success_time := 0.0
-	var lines: Array[String] = []
-	for strat_id in stat_ids:
-		var entry := _get_practice_stat_entry(strat_id)
-		var successful := int(entry.get("successful", 0))
-		var unsuccessful := int(entry.get("unsuccessful", 0))
-		var total_attempts := successful + unsuccessful
-		var average_time_text := "n/a"
-		if successful > 0:
-			var average_time := float(entry.get("total_success_time", 0.0)) / float(successful)
-			average_time_text = _format_seconds(average_time)
-			total_successful += successful
-			total_success_time += float(entry.get("total_success_time", 0.0))
-		total_unsuccessful += unsuccessful
-
-		lines.append(
-			"%s: %s | %s | %s success | Avg clear %s"
-			% [
-				GLOBAL_DATA.get_stratagem(strat_id)["name"],
-				_format_count(successful, "clear", "clears"),
-				_format_count(unsuccessful, "reset", "resets"),
-				_format_success_rate(total_attempts, successful),
-				average_time_text,
-			]
-		)
-
-	var total_average_text := "n/a"
-	var total_attempts := total_successful + total_unsuccessful
-	if total_successful > 0:
-		total_average_text = _format_seconds(total_success_time / float(total_successful))
-
-	stats_label.text = "Overall: %s | %s | %s success | Avg clear %s\n\n%s" % [
-		_format_count(total_successful, "clear", "clears"),
-		_format_count(total_unsuccessful, "reset", "resets"),
-		_format_success_rate(total_attempts, total_successful),
-		total_average_text,
-		"\n".join(lines),
-	]
-
-
-func _get_recorded_stat_ids() -> Array[String]:
-	var stat_ids: Array[String] = []
-	for strat_id in trainable_strat_ids:
-		if not practice_stats.has(strat_id):
-			continue
-
-		var entry := _get_practice_stat_entry(strat_id)
-		var successful := int(entry.get("successful", 0))
-		var unsuccessful := int(entry.get("unsuccessful", 0))
-		if successful <= 0 and unsuccessful <= 0:
-			continue
-		stat_ids.append(strat_id)
-
-	return stat_ids
-
-
-func _format_success_rate(total_attempts: int, successful: int) -> String:
-	if total_attempts <= 0:
-		return "0%%"
-	return "%.0f%%" % ((float(successful) / float(total_attempts)) * 100.0)
-
-
-func _format_seconds(value: float) -> String:
-	return "%.2fs" % value
-
-
-func _format_count(value: int, singular: String, plural: String) -> String:
-	if value == 1:
-		return "1 %s" % singular
-	return "%d %s" % [value, plural]
+	for child in %Summary.get_children():
+		%Summary.remove_child(child)
+		child.queue_free()
+	var rows := STATS.results(practice_stats, trainable_strat_ids)
+	%Summary.add_child(STATS.summary(rows))
+	var current := STATS.results(practice_stats, [current_strat_id])
+	if current.is_empty():
+		stats_label.text = "No attempts yet for this stratagem."
+	else:
+		var values := STATS.totals(current)
+		stats_label.text = "Current stratagem     /     %s accuracy     •     %s average clear" % [
+			values[0], values[3]
+		]
 
 
 func _on_viewport_size_changed() -> void:
@@ -644,7 +645,7 @@ func _on_viewport_size_changed() -> void:
 func _apply_responsive_layout(force := false) -> void:
 	var viewport_size := get_viewport().get_visible_rect().size
 	var touchscreen_available := GLOBAL_DATA.is_touch_device()
-	var next_compact_mode := viewport_size.x < 720.0 or viewport_size.y < 650.0 or touchscreen_available
+	var next_compact_mode := viewport_size.x < 940.0 or viewport_size.y < 650.0 or touchscreen_available
 	var next_touch_layout := next_compact_mode or touchscreen_available
 	var next_touch_landscape := next_touch_layout and viewport_size.x > viewport_size.y
 	if (
@@ -662,17 +663,19 @@ func _apply_responsive_layout(force := false) -> void:
 	for side in ["margin_left", "margin_top", "margin_right", "margin_bottom"]:
 		page_margin.add_theme_constant_override(side, page_gutter)
 	root_layout.add_theme_constant_override("separation", 10 if compact_mode else 24)
-	header.add_theme_constant_override("separation", 6 if compact_mode else 0)
+	header.add_theme_constant_override("separation", 6 if compact_mode else 18)
 	body.add_theme_constant_override("separation", 7 if touch_landscape else (10 if touch_layout else 20))
 	body.custom_minimum_size = Vector2(0, 0)
-	title_label.add_theme_font_size_override("font_size", 24 if touch_landscape else (30 if compact_mode else 42))
-	hint_label.add_theme_font_size_override("font_size", 13 if touch_landscape else (15 if compact_mode else 20))
+	title_label.add_theme_font_size_override("font_size", 30 if compact_mode else 42)
+	title_label.visible = not touch_landscape
+	hint_label.add_theme_font_size_override("font_size", 13 if touch_landscape else (15 if compact_mode else 17))
 	hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	hint_label.custom_minimum_size = Vector2(340, 0) if compact_mode else Vector2(0, 0)
 	status_label.add_theme_font_size_override("font_size", 19 if compact_mode else 24)
 	back_btn.custom_minimum_size = Vector2(82, 48) if compact_mode else Vector2(120, 48)
 	settings_btn.custom_minimum_size = Vector2(104, 48) if compact_mode else Vector2(124, 44)
 	github_link_btn.visible = not compact_mode
+	github_link_btn.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	mode_label.visible = not compact_mode
 	training_area.vertical = not touch_landscape
 	touch_row.vertical = not touch_landscape
@@ -683,6 +686,7 @@ func _apply_responsive_layout(force := false) -> void:
 	next_up_panel.custom_minimum_size = Vector2(0, 0) if compact_mode else Vector2(860, 0)
 	stats_panel.custom_minimum_size = Vector2(0, 0) if compact_mode else Vector2(860, 200)
 	stats_panel.visible = not touch_layout and not trainable_strat_ids.is_empty()
+	_refresh_stats_display()
 	strategem_box.set_compact_mode(compact_mode)
 	_apply_touch_control_size()
 	_update_touch_hold_control()
