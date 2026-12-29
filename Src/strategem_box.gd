@@ -1,6 +1,8 @@
 extends BoxContainer
 class_name StrategemBox
 
+const UI = preload("res://Src/trainer_ui.gd")
+
 @onready var strategem_icon: TextureRect = %StrategemIcon
 @onready var strategem_name: Label = %StrategemName
 @onready var strategem_codes: HFlowContainer = %StrategemCodes
@@ -18,6 +20,7 @@ var compact_mode := false
 
 func _ready() -> void:
 	base_scale = scale
+	strategem_name.add_theme_font_override("font", UI.DISPLAY)
 	_clear_codes()
 	if strat_data.is_empty() and not strat_id.is_empty() and Global.has_stratagem(strat_id):
 		strat_data = Global.get_stratagem(strat_id)
@@ -98,18 +101,19 @@ func set_input_progress(progress: int, failed_index: int = -1) -> void:
 		if failed_index == index:
 			arrow.self_modulate = Color(1.0, 0.4, 0.4, 1.0)
 		elif index < progress:
-			arrow.self_modulate = Color(0.58, 1.0, 0.72, 1.0)
+			arrow.self_modulate = UI.MINT
 		elif index == progress:
-			arrow.self_modulate = Color(1.0, 0.93, 0.66, 1.0)
+			arrow.self_modulate = UI.GOLD
 		else:
-			arrow.self_modulate = Color(1.0, 1.0, 1.0, 0.35)
+			arrow.self_modulate = Color("688299")
 
 
-func pulse_arrow(index: int, highlight := Color(1.0, 0.93, 0.66, 1.0)) -> void:
+func pulse_arrow(index: int, highlight := UI.GOLD) -> void:
 	if index < 0 or index >= arrow_icons.size():
 		return
 
 	var arrow := arrow_icons[index]
+	arrow.pivot_offset = arrow.size * 0.5
 	arrow.self_modulate = highlight
 	var tween := create_tween()
 	tween.set_parallel(false)
@@ -122,6 +126,7 @@ func pulse_arrow(index: int, highlight := Color(1.0, 0.93, 0.66, 1.0)) -> void:
 
 
 func flash_failure() -> void:
+	pivot_offset = size * 0.5
 	self_modulate = Color(1.0, 0.78, 0.78, 1.0)
 	var tween := create_tween()
 	tween.set_parallel(true)
@@ -132,6 +137,7 @@ func flash_failure() -> void:
 
 
 func pulse_success() -> void:
+	pivot_offset = size * 0.5
 	self_modulate = Color(0.82, 1.0, 0.86, 1.0)
 	var tween := create_tween()
 	tween.set_parallel(true)
@@ -158,7 +164,7 @@ func _clear_codes() -> void:
 
 
 func _update_arrow_sizes() -> void:
-	var arrow_size := 70.0
+	var arrow_size := 60.0 if arrow_icons.size() > 8 else 70.0
 	if compact_mode:
 		arrow_size = 34.0 if arrow_icons.size() <= 8 else 26.0
 	for arrow in arrow_icons:

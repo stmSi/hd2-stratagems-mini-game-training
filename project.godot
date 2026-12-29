@@ -19,12 +19,14 @@ config/icon="res://Web/favicon.svg"
 
 [autoload]
 
-Global="*uid://drhndmmexa8v6"
+Global="*res://Src/Global.gd"
 
 [display]
 
 window/size/viewport_width=390
 window/size/viewport_height=900
+window/size/window_width_override=1224
+window/size/window_height_override=810
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
