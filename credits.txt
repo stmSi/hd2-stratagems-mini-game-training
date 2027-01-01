@@ -12,6 +12,8 @@ Earlier SVG icons
 
 Original trainer icons for Meltagun, Apex, Nova, Stone Burner, Shield Piercer, Maelstrom and Eagle Gas Airstrike.
 
+Original trainer drawings for the Buzzard commands, Eagle Fly By, Orbital Confetti and nine mission entries added in January 2027. Selected earlier icons have new frames and backpack or expendable weapon markers.
+
 Stratagem data sources
 ---------------------
 - https://helldivers.wiki.gg/wiki/Stratagems

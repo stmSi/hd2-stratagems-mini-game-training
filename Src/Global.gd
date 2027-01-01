@@ -142,11 +142,12 @@ static func is_touch_device() -> bool:
 		))
 	return false
 
-const STRATAGEM_CATEGORY_ORDER = ["priority", "orbital", "eagle", "support", "defensive", "mission"]
+const STRATAGEM_CATEGORY_ORDER = ["priority", "orbital", "eagle", "buzzard", "support", "defensive", "mission"]
 const STRATAGEM_CATEGORY_LABELS = {
 	"priority": "Important",
 	"orbital": "Orbital",
 	"eagle": "Eagle",
+	"buzzard": "Buzzard",
 	"support": "Support",
 	"defensive": "Defensive",
 	"mission": "Mission",
@@ -155,6 +156,7 @@ const STRATAGEM_CATEGORY_COLORS = {
 	"priority": Color("ffe27a"),
 	"orbital": Color("ff6f61"),
 	"eagle": Color("ff8f3d"),
+	"buzzard": Color("ffad67"),
 	"support": Color("7cb7ff"),
 	"defensive": Color("7ecb6b"),
 	"mission": Color("f0cf5a"),
@@ -180,22 +182,31 @@ const STRATAGEM_CATEGORY_OVERRIDES = {
 	"ROCKET_SENTRY": "defensive",
 	"SHIELD_GENERATOR_RELAY": "defensive",
 	"TESLA_TOWER": "defensive",
+	"AQUIFER_DRILL": "mission",
 	"CALL_IN_SUPER_DESTROYER": "mission",
 	"CARGO_CONTAINER": "mission",
 	"DARK_FLUID_VESSEL": "mission",
 	"EAGLE_REARM": "mission",
+	"E_711_EXTRACTION_DRILL": "mission",
 	"HELLBOMB": "mission",
+	"HIVE_BREAKER_DRILL": "mission",
 	"ONE_TRUE_FLAG": "support",
+	"PORTABLE_COMMS_RELAY": "mission",
 	"PORTABLE_HELLBOMB": "support",
 	"PROSPECTING_DRILL": "mission",
 	"REINFORCE": "priority",
+	"REINFORCEMENT_PODS": "mission",
 	"RESUPPLY": "priority",
 	"SEAF_ARTILLERY": "mission",
 	"SEISMIC_PROBE": "mission",
 	"SOLO_SILO": "support",
 	"SOS_BEACON": "mission",
+	"SSSD_DELIVERY_LONG": "mission",
+	"SSSD_DELIVERY_SHORT": "mission",
 	"START_UPLOAD": "mission",
 	"SUPER_EARTH_FLAG": "mission",
+	"TACTICAL_VIDEO_CAMERA": "mission",
+	"TECTONIC_DRILL": "mission",
 }
 
 const AIRBURST_ROCKET_LAUNCHER_STRATAGEM_ICON = preload("uid://dscxckl43wyd5")
@@ -204,6 +215,7 @@ const ANTI_PERSONNEL_MINEFIELD_STRATAGEM_ICON = preload("uid://df5tmvekjyarr")
 const ANTI_TANK_EMPLACEMENT_STRATAGEM_ICON = preload("uid://difqu18cy5yd")
 const ANTI_TANK_MINES_STRATAGEM_ICON = preload("uid://duuytr52mar62")
 const APEX_STRATAGEM_ICON = preload("res://Assets/icons/AMW-20 Apex Stratagem Icon.svg")
+const AQUIFER_DRILL_STRATAGEM_ICON = preload("res://Assets/icons/Aquifer Drill Stratagem Icon.svg")
 const ARC_THROWER_STRATAGEM_ICON = preload("uid://cf5w5ojpdrk31")
 const AUTOCANNON_SENTRY_STRATAGEM_ICON = preload("uid://dg1pmwfpwxg8d")
 const AUTOCANNON_STRATAGEM_ICON = preload("uid://qvkhstjh5env")
@@ -213,6 +225,9 @@ const BELT_FED_GRENADE_LAUNCHER_STRATAGEM_ICON = preload("uid://cnf0ea8ddv7al")
 const BREACHING_HAMMER_STRATAGEM_ICON = preload("uid://c5g63ke74eocn")
 const BREAKTHROUGH_EXOSUIT_STRATAGEM_ICON = preload("res://Assets/icons/Breakthrough Exosuit Stratagem Icon.svg")
 const BULLET_STORM_STRATAGEM_ICON = preload("res://Assets/icons/Bullet Storm Stratagem Icon.svg")
+const BUZZARD_MINI_NUKE_STRIKE_STRATAGEM_ICON = preload("res://Assets/icons/Buzzard Mini-Nuke Strike Stratagem Icon.svg")
+const BUZZARD_NAPALM_BARRAGE_STRATAGEM_ICON = preload("res://Assets/icons/Buzzard Napalm Barrage Stratagem Icon.svg")
+const BUZZARD_REARM_STRATAGEM_ICON = preload("res://Assets/icons/Buzzard Rearm Stratagem Icon.svg")
 const C_4_PACK_STRATAGEM_ICON = preload("uid://4lktsbtfl605")
 const CALL_IN_SUPER_DESTROYER_STRATAGEM_ICON = preload("uid://dosb6u0yti4ki")
 const CARGO_CONTAINER_STRATAGEM_ICON = preload("uid://htjle5c7cmp8")
@@ -227,6 +242,7 @@ const EAGLE_110_MM_ROCKET_PODS_STRATAGEM_ICON = preload("uid://vvv5i8xgvjkg")
 const EAGLE_500_KG_BOMB_STRATAGEM_ICON = preload("uid://rkg8rusipbf3")
 const EAGLE_AIRSTRIKE_STRATAGEM_ICON = preload("uid://p6o4ur1w6kt2")
 const EAGLE_CLUSTER_BOMB_STRATAGEM_ICON = preload("uid://r257rli2nfua")
+const EAGLE_FLY_BY_STRATAGEM_ICON = preload("res://Assets/icons/Eagle Fly By Stratagem Icon.svg")
 const EAGLE_GAS_AIRSTRIKE_STRATAGEM_ICON = preload("res://Assets/icons/Eagle Gas Airstrike Stratagem Icon.svg")
 const EAGLE_NAPALM_AIRSTRIKE_STRATAGEM_ICON = preload("uid://cgitlfcxgmgnc")
 const EAGLE_REARM_STRATAGEM_ICON = preload("uid://t3skgn7gdepm")
@@ -237,6 +253,7 @@ const EMS_MORTAR_SENTRY_STRATAGEM_ICON = preload("uid://ch8250yjt3v5g")
 const EPOCH_STRATAGEM_ICON = preload("uid://bvmwqxbd127na")
 const EXPENDABLE_ANTI_TANK_STRATAGEM_ICON = preload("uid://bpfp6r0bpliij")
 const EXPENDABLE_NAPALM_STRATAGEM_ICON = preload("uid://bikjtd6gi4rk0")
+const E_711_EXTRACTION_DRILL_STRATAGEM_ICON = preload("res://Assets/icons/Activate E-711 Extraction Drill Stratagem Icon.svg")
 const FAST_RECON_VEHICLE_STRATAGEM_ICON = preload("uid://dm8wa1g77nykx")
 const FLAME_SENTRY_STRATAGEM_ICON = preload("uid://bv7g6014203vf")
 const FLAMETHROWER_STRATAGEM_ICON = preload("uid://dbwo154fiw4v2")
@@ -248,6 +265,7 @@ const GRENADIER_BATTLEMENT_STRATAGEM_ICON = preload("uid://c7ootb65i05qt")
 const GUARD_DOG_STRATAGEM_ICON = preload("uid://dbgv02y5xxfr7")
 const HEAVY_MACHINE_GUN_STRATAGEM_ICON = preload("uid://vejdh7xk8p7j")
 const HELLBOMB_STRATAGEM_ICON = preload("uid://biaire5ftqdu6")
+const HIVE_BREAKER_DRILL_STRATAGEM_ICON = preload("res://Assets/icons/Hive Breaker Drill Stratagem Icon.svg")
 const HMG_EMPLACEMENT_STRATAGEM_ICON = preload("uid://cw4wa8awxlwla")
 const HOT_DOG_STRATAGEM_ICON = preload("uid://bdyygxfhpmlb0")
 const HOVER_PACK_STRATAGEM_ICON = preload("uid://dk55dxfgq8ikk")
@@ -270,6 +288,7 @@ const ONE_TRUE_FLAG_STRATAGEM_ICON = preload("uid://cwtd4ejr1nnsr")
 const ORBITAL_120_MM_HE_BARRAGE_STRATAGEM_ICON = preload("uid://c4jhp5kk5xcct")
 const ORBITAL_380_MM_HE_BARRAGE_STRATAGEM_ICON = preload("uid://b27b3v3io4xiy")
 const ORBITAL_AIRBURST_STRIKE_STRATAGEM_ICON = preload("uid://bksdsu0tifvh5")
+const ORBITAL_CONFETTI_STRATAGEM_ICON = preload("res://Assets/icons/Orbital Confetti Stratagem Icon.svg")
 const ORBITAL_EMS_STRIKE_STRATAGEM_ICON = preload("uid://c7o02cswh3at4")
 const ORBITAL_GAS_STRIKE_STRATAGEM_ICON = preload("uid://bldt6mlhfh6ls")
 const ORBITAL_GATLING_BARRAGE_STRATAGEM_ICON = preload("uid://ch1yvw4jniilc")
@@ -281,12 +300,14 @@ const ORBITAL_RAILCANNON_STRIKE_STRATAGEM_ICON = preload("uid://ct6fc47lbkcc4")
 const ORBITAL_SMOKE_STRIKE_STRATAGEM_ICON = preload("uid://dfr23w32rl8w6")
 const ORBITAL_WALKING_BARRAGE_STRATAGEM_ICON = preload("uid://c7u1r2jv72t1x")
 const PATRIOT_EXOSUIT_STRATAGEM_ICON = preload("uid://ddjh8j7cjpfwe")
+const PORTABLE_COMMS_RELAY_STRATAGEM_ICON = preload("res://Assets/icons/Portable Comms Relay Stratagem Icon.svg")
 const PORTABLE_HELLBOMB_STRATAGEM_ICON = preload("uid://wvayxqxxm3uu")
 const PROSPECTING_DRILL_STRATAGEM_ICON = preload("uid://cy6x4c00g2lr1")
 const QUASAR_CANNON_STRATAGEM_ICON = preload("uid://detlskg6etk71")
 const RAILGUN_STRATAGEM_ICON = preload("uid://digjjovmwev1x")
 const RECOILLESS_RIFLE_STRATAGEM_ICON = preload("uid://cp8vfp2dxency")
 const REINFORCE_STRATAGEM_ICON = preload("uid://cw6mgo747jat")
+const REINFORCEMENT_PODS_STRATAGEM_ICON = preload("res://Assets/icons/Reinforcement Pods Stratagem Icon.svg")
 const RESUPPLY_STRATAGEM_ICON = preload("uid://c1c4blidicqiw")
 const ROCKET_SENTRY_STRATAGEM_ICON = preload("uid://bu5yux4yurx5l")
 const ROVER_STRATAGEM_ICON = preload("uid://di5va3wtqorye")
@@ -299,6 +320,8 @@ const SOLO_SILO_STRATAGEM_ICON = preload("uid://cdwpk8bya7se3")
 const SOS_BEACON_STRATAGEM_ICON = preload("uid://c8ebl7lm5d015")
 const SPEAR_STRATAGEM_ICON = preload("uid://cjndmkhoi7r3d")
 const SPEARGUN_STRATAGEM_ICON = preload("uid://co8ciopbkitan")
+const SSSD_DELIVERY_LONG_STRATAGEM_ICON = preload("res://Assets/icons/SSSD Delivery (Long) Stratagem Icon.svg")
+const SSSD_DELIVERY_SHORT_STRATAGEM_ICON = preload("res://Assets/icons/SSSD Delivery (Short) Stratagem Icon.svg")
 const STALWART_STRATAGEM_ICON = preload("uid://bf0b74eto1q82")
 const START_UPLOAD_STRATAGEM_ICON = preload("uid://b548vm8q5o4lb")
 const STERILIZER_STRATAGEM_ICON = preload("uid://bm2armvopxfsu")
@@ -310,6 +333,8 @@ const STONE_BURNER_STRATAGEM_ICON = preload("res://Assets/icons/BOM-30 Stone Bur
 const SUPER_EARTH_FLAG_STRATAGEM_ICON = preload("uid://qkfea0c10y6y")
 const SUPPLY_PACK_STRATAGEM_ICON = preload("uid://dug4flgdpoyee")
 const SUPPLY_FRV_STRATAGEM_ICON = preload("res://Assets/icons/Supply FRV Stratagem Icon.svg")
+const TACTICAL_VIDEO_CAMERA_STRATAGEM_ICON = preload("res://Assets/icons/Tactical Video Camera Stratagem Icon.svg")
+const TECTONIC_DRILL_STRATAGEM_ICON = preload("res://Assets/icons/Tectonic Drill Stratagem Icon.svg")
 const TESLA_TOWER_STRATAGEM_ICON = preload("uid://7wdo66xvnp87")
 const W_A_S_P__LAUNCHER_STRATAGEM_ICON = preload("uid://dj32pqfuw1d1p")
 const WARP_PACK_STRATAGEM_ICON = preload("uid://bwmt438cmwrjy")
@@ -349,6 +374,11 @@ const STRATAGEMS = {
 		"name": "AMW-20 Apex",
 		"icon": APEX_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.LEFT],
+	},
+	"AQUIFER_DRILL": {
+		"name": "Aquifer Drill",
+		"icon": AQUIFER_DRILL_STRATAGEM_ICON,
+		"sequence": [ARROW.LEFT, ARROW.LEFT, ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN],
 	},
 	"ARC_THROWER": {
 		"name": "Arc Thrower",
@@ -398,6 +428,21 @@ const STRATAGEMS = {
 		"name": "Bullet Storm",
 		"icon": BULLET_STORM_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.LEFT],
+	},
+	"BUZZARD_MINI_NUKE_STRIKE": {
+		"name": "Buzzard Mini-Nuke Strike",
+		"icon": BUZZARD_MINI_NUKE_STRIKE_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.LEFT, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
+	"BUZZARD_NAPALM_BARRAGE": {
+		"name": "Buzzard Napalm Barrage",
+		"icon": BUZZARD_NAPALM_BARRAGE_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.LEFT, ARROW.LEFT, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN],
+	},
+	"BUZZARD_REARM": {
+		"name": "Buzzard Rearm",
+		"icon": BUZZARD_REARM_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.UP],
 	},
 	"C_4_PACK": {
 		"warbond": "Redacted Regiment",
@@ -475,6 +520,11 @@ const STRATAGEMS = {
 		"icon": EAGLE_CLUSTER_BOMB_STRATAGEM_ICON,
 		"sequence": [ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN, ARROW.RIGHT],
 	},
+	"EAGLE_FLY_BY": {
+		"name": "Eagle Fly By",
+		"icon": EAGLE_FLY_BY_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
 	"EAGLE_GAS_AIRSTRIKE": {
 		"name": "Eagle Gas Airstrike",
 		"icon": EAGLE_GAS_AIRSTRIKE_STRATAGEM_ICON,
@@ -526,6 +576,11 @@ const STRATAGEMS = {
 		"name": "Expendable Napalm",
 		"icon": EXPENDABLE_NAPALM_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.LEFT],
+	},
+	"E_711_EXTRACTION_DRILL": {
+		"name": "Activate E-711 Extraction Drill",
+		"icon": E_711_EXTRACTION_DRILL_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN, ARROW.DOWN],
 	},
 	"FAST_RECON_VEHICLE": {
 		"warbond": "Helldrivers",
@@ -584,6 +639,11 @@ const STRATAGEMS = {
 		"name": "Hellbomb",
 		"icon": HELLBOMB_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.RIGHT, ARROW.DOWN, ARROW.UP],
+	},
+	"HIVE_BREAKER_DRILL": {
+		"name": "Hive Breaker Drill",
+		"icon": HIVE_BREAKER_DRILL_STRATAGEM_ICON,
+		"sequence": [ARROW.LEFT, ARROW.UP, ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN],
 	},
 	"HMG_EMPLACEMENT": {
 		"name": "HMG Emplacement",
@@ -706,6 +766,11 @@ const STRATAGEMS = {
 		"icon": ORBITAL_AIRBURST_STRIKE_STRATAGEM_ICON,
 		"sequence": [ARROW.RIGHT, ARROW.RIGHT, ARROW.RIGHT],
 	},
+	"ORBITAL_CONFETTI": {
+		"name": "Orbital Confetti",
+		"icon": ORBITAL_CONFETTI_STRATAGEM_ICON,
+		"sequence": [ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
 	"ORBITAL_EMS_STRIKE": {
 		"name": "Orbital EMS Strike",
 		"icon": ORBITAL_EMS_STRIKE_STRATAGEM_ICON,
@@ -761,6 +826,11 @@ const STRATAGEMS = {
 		"icon": PATRIOT_EXOSUIT_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.RIGHT, ARROW.UP, ARROW.LEFT, ARROW.DOWN, ARROW.DOWN],
 	},
+	"PORTABLE_COMMS_RELAY": {
+		"name": "Portable Comms Relay",
+		"icon": PORTABLE_COMMS_RELAY_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.UP, ARROW.DOWN, ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN],
+	},
 	"PORTABLE_HELLBOMB": {
 		"warbond": "Servants of Freedom",
 		"name": "Portable Hellbomb",
@@ -791,6 +861,11 @@ const STRATAGEMS = {
 		"name": "Reinforce",
 		"icon": REINFORCE_STRATAGEM_ICON,
 		"sequence": [ARROW.UP, ARROW.DOWN, ARROW.RIGHT, ARROW.LEFT, ARROW.UP],
+	},
+	"REINFORCEMENT_PODS": {
+		"name": "Reinforcement Pods",
+		"icon": REINFORCEMENT_PODS_STRATAGEM_ICON,
+		"sequence": [ARROW.LEFT, ARROW.RIGHT, ARROW.UP, ARROW.UP, ARROW.UP],
 	},
 	"RESUPPLY": {
 		"name": "Resupply",
@@ -855,13 +930,23 @@ const STRATAGEMS = {
 		"icon": SPEARGUN_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.RIGHT, ARROW.DOWN, ARROW.LEFT, ARROW.UP, ARROW.RIGHT],
 	},
+	"SSSD_DELIVERY_LONG": {
+		"name": "SSSD Delivery (Long)",
+		"icon": SSSD_DELIVERY_LONG_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.DOWN, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
+	"SSSD_DELIVERY_SHORT": {
+		"name": "SSSD Delivery (Short)",
+		"icon": SSSD_DELIVERY_SHORT_STRATAGEM_ICON,
+		"sequence": [ARROW.DOWN, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.UP],
+	},
 	"STALWART": {
 		"name": "Stalwart",
 		"icon": STALWART_STRATAGEM_ICON,
 		"sequence": [ARROW.DOWN, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.UP, ARROW.LEFT],
 	},
 	"START_UPLOAD": {
-		"name": "Start Upload",
+		"name": "Upload Data",
 		"icon": START_UPLOAD_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.RIGHT, ARROW.UP, ARROW.UP, ARROW.UP],
 	},
@@ -892,6 +977,16 @@ const STRATAGEMS = {
 		"name": "M-103 Supply FRV",
 		"icon": SUPPLY_FRV_STRATAGEM_ICON,
 		"sequence": [ARROW.LEFT, ARROW.DOWN, ARROW.LEFT, ARROW.LEFT, ARROW.DOWN, ARROW.UP, ARROW.RIGHT],
+	},
+	"TACTICAL_VIDEO_CAMERA": {
+		"name": "Tactical Video Camera",
+		"icon": TACTICAL_VIDEO_CAMERA_STRATAGEM_ICON,
+		"sequence": [ARROW.RIGHT, ARROW.DOWN, ARROW.DOWN, ARROW.UP, ARROW.LEFT, ARROW.LEFT, ARROW.UP],
+	},
+	"TECTONIC_DRILL": {
+		"name": "Tectonic Drill",
+		"icon": TECTONIC_DRILL_STRATAGEM_ICON,
+		"sequence": [ARROW.UP, ARROW.DOWN, ARROW.UP, ARROW.DOWN, ARROW.UP, ARROW.DOWN],
 	},
 	"TESLA_TOWER": {
 		"name": "Tesla Tower",
@@ -1177,6 +1272,8 @@ static func get_stratagem_category(strat_id: String) -> String:
 		return "orbital"
 	if strat_id.begins_with("EAGLE_"):
 		return "eagle"
+	if strat_id.begins_with("BUZZARD_"):
+		return "buzzard"
 	return "support"
 
 

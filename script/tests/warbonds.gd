@@ -13,6 +13,20 @@ const CODES = {
 	"CREMATOR": "DDRDUU",
 	"GAS_MORTAR_SENTRY": "DURDL",
 	"ORBITAL_ILLUMINATION_FLARE": "RRLL",
+	"AQUIFER_DRILL": "LLLUDRDD",
+	"BUZZARD_MINI_NUKE_STRIKE": "ULDDUU",
+	"BUZZARD_NAPALM_BARRAGE": "ULLRDD",
+	"BUZZARD_REARM": "ULDRUU",
+	"EAGLE_FLY_BY": "UDDUUDDUU",
+	"E_711_EXTRACTION_DRILL": "DDLLDD",
+	"HIVE_BREAKER_DRILL": "LUDRDD",
+	"ORBITAL_CONFETTI": "RDDUUDDUU",
+	"PORTABLE_COMMS_RELAY": "UUDDLLD",
+	"REINFORCEMENT_PODS": "LRUUU",
+	"SSSD_DELIVERY_SHORT": "DDDUU",
+	"SSSD_DELIVERY_LONG": "DDDDDUU",
+	"TACTICAL_VIDEO_CAMERA": "RDDULLU",
+	"TECTONIC_DRILL": "UDUDUD",
 }
 const KEYS = {"D": KEY_DOWN, "L": KEY_LEFT, "U": KEY_UP, "R": KEY_RIGHT}
 
@@ -44,6 +58,13 @@ func run() -> void:
 	var total := DATA.STRATAGEMS.size()
 	print("Built-in stratagems: ", total)
 	assert(main.visible_strat_ids.size() == total)
+	main._on_search_text_changed("Buzzard")
+	assert(main.visible_strat_ids == ["BUZZARD_MINI_NUKE_STRIKE", "BUZZARD_NAPALM_BARRAGE", "BUZZARD_REARM"])
+	main._on_search_text_changed("SSSD")
+	assert(main.visible_strat_ids == ["SSSD_DELIVERY_LONG", "SSSD_DELIVERY_SHORT"])
+	main._on_search_text_changed("Start Upload")
+	assert(main.visible_strat_ids == ["START_UPLOAD"])
+	main._on_search_text_changed("")
 	for strat in DATA.STRATAGEMS.values():
 		assert(strat.icon is Texture2D and not strat.sequence.is_empty())
 	main._on_strat_icon_pressed("REINFORCE")
@@ -112,13 +133,18 @@ func run() -> void:
 	var stats = train.get_child(-1)
 	assert(stats.records[0].id == "MELTAGUN")
 	var values = stats.totals(stats.records)
-	assert(values.slice(0, 3) == ["91%", "10", "1"])
+	var expected_accuracy := "%.0f%%" % (100.0 * CODES.size() / (CODES.size() + 1))
+	assert(values.slice(0, 3) == [expected_accuracy, str(CODES.size()), "1"])
 	var before: int = train.attempt_started_at_msec
 	await create_timer(0.1).timeout
 	for i in stats.sort_by.item_count:
 		stats._sort_records(i)
 	stats._close()
 	assert(train.attempt_started_at_msec > before and train.page_margin.visible)
+	await process_frame
+	# Let the last sound finish before Godot frees its audio resources.
+	if train.fail_sfx.playing:
+		await train.fail_sfx.finished
 	await process_frame
 	print("PASS: Warbonds, search, queue, persistence, rotation, streaks and stats")
 	quit()

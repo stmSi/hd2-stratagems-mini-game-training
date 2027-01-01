@@ -8,11 +8,25 @@ The Web export is an installable Progressive Web App. Open the GitHub Pages vers
 
 On phones and touch devices, the catalogue and practice queue adapt to the screen orientation. Training places a large SVG four-way touch pad below the target in portrait and to the target's left in landscape. Adjust **Settings → General → Touch Buttons** from 80% to 180%. When **Require Holding** is enabled, hold the gold **HOLD INPUT** button with one finger while tapping directions with another.
 
+## Catalogue update, January 1, 2027
+
+The trainer has 125 built-in entries. Search **Buzzard** to practice all three new bomber commands.
+
+| Buzzard command | Input |
+| --- | --- |
+| Mini-Nuke Strike | ↑ ← ↓ ↓ ↑ ↑ |
+| Napalm Barrage | ↑ ← ← → ↓ ↓ |
+| Rearm | ↑ ← ↓ → ↑ ↑ |
+
+Eagle Fly By and Orbital Confetti are available for event practice. The Mission section now includes both SSSD Delivery codes, Tactical Video Camera, Portable Comms Relay, Reinforcement Pods and four more drills. SSSD Delivery (Short) starts with three down inputs and SSSD Delivery (Long) starts with five. Upload Data still appears when you search for **Start Upload**. Event and mission commands stay available for practice even when they’re unavailable in game.
+
+On support weapon icons, a backpack in the upper left marks a weapon that uses a pack. A down arrow marks an expendable weapon.
+
 ## Practice by Warbond
 
 Open **All stratagems** and choose **Warbonds only** to browse 36 call-ins across 17 Warbonds, or pick one Warbond to focus on. Search by Warbond, stratagem name or category. **Add all** appends the visible results in display order, skips duplicates and keeps your existing queue. **Clear** resets both filters. **Clear List** empties the queue.
 
-The 111 built-in entries include these additions from the December 2026 catalogue review.
+The December 2026 catalogue review added these Warbond entries.
 
 | Warbond | Call-ins |
 | --- | --- |
@@ -79,7 +93,7 @@ Import the project once with Godot 4.6.1. Run `python script/tests/run.py` with 
 
 ### SVG icons
 
-The seven new stratagem icons are original drawings for this trainer. Earlier icons use the following project.
+The 14 January additions and seven December additions use original trainer drawings. Earlier icons come from the project below, with trainer-specific frames and weapon markers on selected icons.
 
 - https://github.com/nvigneux/Helldivers-2-Stratagems-icons-svg
 
@@ -87,6 +101,9 @@ The seven new stratagem icons are original drawings for this trainer. Earlier ic
 
 - https://github.com/k33bs/Helldivers-2-Stratagem-JSON-Generator
 - [The Helldivers Wiki catalogue and input codes](https://helldivers.wiki.gg/wiki/Stratagems)
+- [Buzzard commands](https://helldiversotl.com/research/buzzard)
+- [SSSD Delivery variants](https://helldivers.wiki.gg/wiki/SSSD_Delivery)
+- [Backpack and expendable weapon indicators in patch 7.0.0](https://www.playstation.com/en-us/games/helldivers-2/latest-news-and-updates/?article=16mBdGRZ1GAkpMo&blog=JN9kex2X1qlKXB8&slug=patch-notes-devoid-of-liberty-700)
 - [Helldrivers FRV support boosters](https://blog.playstation.com/2026/12/01/helldivers-2-announces-new-essential-warbond-helldrivers-out-dec-8/)
 - [Desert Legionnaires stratagems](https://blog.playstation.com/2026/12/08/invasion-of-the-automatons-in-helldivers-2s-wings-of-annihilation-major-update-out-now/)
 - https://blog.playstation.com/2026/04/21/helldivers-2-the-exo-experts-warbond-drops-april-28/

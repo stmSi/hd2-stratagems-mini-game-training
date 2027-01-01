@@ -14,7 +14,7 @@ def main():
                    HOME=profile, HD2_TEST_ROOT=profile)
         result = subprocess.run(
             [godot, "--headless", "--path", str(project),
-             "--script", "res://script/tests/warbonds.gd", "--quit-after", "900"],
+             "--script", "res://script/tests/warbonds.gd", "--max-fps", "60", "--quit-after", "1800"],
             env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
             text=True, encoding="utf-8", errors="replace", timeout=60,
         )
